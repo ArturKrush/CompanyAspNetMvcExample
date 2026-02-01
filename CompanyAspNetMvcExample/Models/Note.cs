@@ -5,9 +5,11 @@ namespace CompanyAspNetMvcExample.Models
     public class Note : Auditable
     {
         [Required]
+        [MaxLength(70)]
         public string? Title { get; set; }
 
         [DataType(DataType.MultilineText)]
+        [MaxLength(2048)]
         public string? Text { get; set; }
 
         [Required]

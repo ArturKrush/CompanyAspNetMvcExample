@@ -7,6 +7,7 @@ namespace CompanyAspNetMvcExample.Models
         private string _name = string.Empty;
 
         [Required]
+        [MaxLength(40)]
         public string? Name
         {
             get => _name;
