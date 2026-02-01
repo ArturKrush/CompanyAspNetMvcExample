@@ -43,9 +43,237 @@ namespace CompanyAspNetMvcExample.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.ToTable("Employees");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Kyiv, vul. Vokzalna, 5",
+                            Age = 0,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Olexander Petrenko",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Odesa, vul. Privozna 5",
+                            Age = 0,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Daryna Pavlenko",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Note", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AuthorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Text")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("Notes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AuthorId = 1,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Text = "Hello world.",
+                            Title = "Welcome Note",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AuthorId = 2,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Text = "To call to friend.",
+                            Title = "Reminder for yesterday",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AuthorId = 2,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Text = "Train 5 at 14:20 on Monday.",
+                            Title = "Meeting friend on the railway station.",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.NoteTags", b =>
+                {
+                    b.Property<int>("NoteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("NoteId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("NotesTags");
+
+                    b.HasData(
+                        new
+                        {
+                            NoteId = 1,
+                            TagId = 1
+                        },
+                        new
+                        {
+                            NoteId = 1,
+                            TagId = 2
+                        },
+                        new
+                        {
+                            NoteId = 2,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            NoteId = 2,
+                            TagId = 4
+                        },
+                        new
+                        {
+                            NoteId = 3,
+                            TagId = 3
+                        },
+                        new
+                        {
+                            NoteId = 3,
+                            TagId = 4
+                        });
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Tag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "#GreatingService",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "#NewContacts",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "#Reminder",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "#Friends",
+                            UpdatedAt = new DateTime(2026, 1, 31, 12, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Note", b =>
+                {
+                    b.HasOne("CompanyAspNetMvcExample.Models.Employee", "Author")
+                        .WithMany("Notes")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.NoteTags", b =>
+                {
+                    b.HasOne("CompanyAspNetMvcExample.Models.Note", "Note")
+                        .WithMany("NoteTags")
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CompanyAspNetMvcExample.Models.Tag", "Tag")
+                        .WithMany("NoteTags")
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Note");
+
+                    b.Navigation("Tag");
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Employee", b =>
+                {
+                    b.Navigation("Notes");
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Note", b =>
+                {
+                    b.Navigation("NoteTags");
+                });
+
+            modelBuilder.Entity("CompanyAspNetMvcExample.Models.Tag", b =>
+                {
+                    b.Navigation("NoteTags");
                 });
 #pragma warning restore 612, 618
         }

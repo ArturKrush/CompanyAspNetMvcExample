@@ -2,9 +2,21 @@
 
 namespace CompanyAspNetMvcExample.Models
 {
-    public class Note
+    public class Note : Auditable
     {
-        [Key]
-        public int Id { get; set; }
+        [Required]
+        public string? Title { get; set; }
+
+        [DataType(DataType.MultilineText)]
+        public string? Text { get; set; }
+
+        [Required]
+        public int AuthorId { get; set; } //Foreign key that referenses on Employee
+
+        public virtual Employee? Author { get; set; }
+
+        //public IList<Tag>? Tags { get; set; } = new List<Tag>();
+
+        public virtual IList<NoteTags> NoteTags { get; set; } = new List<NoteTags>();
     }
 }

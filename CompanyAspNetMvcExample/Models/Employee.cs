@@ -2,11 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompanyAspNetMvcExample.Models
 {
-    public class Employee
+    public class Employee : Auditable
     {
-        [Key]
-        public int Id { get; set; }
-
         [Required]
         [Display(Name = "Employee Name")]
         public string? Name { get; set; }
@@ -16,7 +13,6 @@ namespace CompanyAspNetMvcExample.Models
         [DataType(DataType.MultilineText)]
         public string? Address { get; set; }
 
-        [Required]
-        public DateTime CreatedAt { get; set; }
+        public virtual ICollection<Note> Notes { get; set; } = new List<Note>();
     }
 }
