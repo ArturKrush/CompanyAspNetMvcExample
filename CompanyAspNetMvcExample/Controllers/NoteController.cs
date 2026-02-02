@@ -140,5 +140,89 @@ namespace CompanyAspNetMvcExample.Controllers
             ViewBag.TagsLine = tagsLine;
             return View(note);
         }
+
+        public IActionResult Create(int employeeId)
+        {
+            var note = new Note { AuthorId = employeeId };
+            return View(note);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Note note, string? tagsRow)
+        {
+            // Якщо AuthorId прийшов 0 (наприклад, забули hidden input), це проблема
+            if (note.AuthorId == 0)
+            {
+                ModelState.AddModelError("", "Author not found");
+            }
+
+            if (ModelState.IsValid)
+            {
+                var inputTags = (tagsRow ?? "")
+                        .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                        .Distinct()
+                        .ToList();
+
+                note.NoteTags = new List<NoteTags>();
+
+                // Проходимо по кожному тегу, який ввів користувач
+                foreach (var tagName in inputTags)
+                {
+                    // Шукаємо, чи є такий тег в базі
+                    var existingTag = await _context.Tags
+                        .FirstOrDefaultAsync(t => t.Name == tagName);
+
+                    if (existingTag != null)
+                    {
+                        note.NoteTags.Add(new NoteTags { Tag = existingTag });
+                    }
+                    else
+                    {
+                        var newTag = new Tag { Name = tagName };
+                        note.NoteTags.Add(new NoteTags { Tag = newTag });
+                    }
+                }
+                _context.Notes.Add(note);
+                _context.SaveChanges();
+                return RedirectToAction("Index", new {id = note.AuthorId});
+            }
+            // Якщо помилка валідації - повертаємо введені теги назад у форму
+            // Можна через ViewBag, щоб користувач не вводив їх заново
+            ViewBag.TagsRow = tagsRow;
+
+            return View(note);
+        }
+
+        public IActionResult Delete(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+            var note = _context.Notes.Find(id);
+
+            if (note == null)
+            {
+                return NotFound();
+            }
+
+            return View(note);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteNote(int? id)
+        {
+            var note = _context.Notes.Find(id);
+            if (note == null)
+            {
+                return NotFound();
+            }
+            _context.Notes.Remove(note);
+            _context.SaveChanges();
+
+            return RedirectToAction("Index", new { id = note.AuthorId });
+        }
     }
 }

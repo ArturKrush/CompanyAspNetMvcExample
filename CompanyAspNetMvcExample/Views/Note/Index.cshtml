@@ -8,7 +8,7 @@
     <h1>Employee notes</h1>
 
     <div class="col mb-3">
-        <a asp-controller="Notes" asp-action="Create" class="btn btn-lg btn-primary"><i class="bi bi-file-plus-fill"></i>Add Note</a>
+        <a asp-controller="Note" asp-action="Create" asp-route-employeeId="@Model.Id" class="btn btn-lg btn-primary"><i class="bi bi-file-plus-fill"></i>Add note</a>
     </div>
 
     <table class="table table-bordered table-hover">
