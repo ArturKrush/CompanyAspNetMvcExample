@@ -1,0 +1,45 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = $"Notes of {Model.Name}";
+}
+
+<div class="container shadow p-5">
+    <h1>Employee notes</h1>
+
+    <div class="col mb-3">
+        <a asp-controller="Notes" asp-action="Create" class="btn btn-lg btn-primary"><i class="bi bi-file-plus-fill"></i>Add Note</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead style="text-align: center">
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Text</th>
+                <th scope="col">Tags</th>
+            </tr>
+        </thead>
+        <tbody style="text-align: center">
+            @foreach (var note in Model.Notes)
+            {
+                <tr>
+                    <td width="15%">@note.Title</td>
+                    <td width="40%">@note.Text</td>
+                    <td width="25%">
+                        @string.Join(" ", note.NoteTags.Select(nt => nt.Tag.Name))
+                    </td>
+                    <td>
+                        <div role="group" class="w-60 btn-group">
+                            <span style="margin-right: 5px;">
+                                <a asp-controller="Note" asp-action="Edit" asp-route-id="@note.Id" class="btn btn-sm btn-primary"><i class="bi bi-pencil-square"></i>Edit</a>
+                            </span>
+                            <span style="margin-right: 5px">
+                                <a asp-controller="Note" asp-action="Delete" asp-route-id="@note.Id" class="btn btn-sm btn-danger"><i class="bi bi-trash-fill"></i>Delete</a>
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
